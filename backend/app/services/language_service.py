@@ -1,0 +1,14 @@
+"""Short, explicit localized answers. Numbers and names come from the decision result."""
+def answer(intent, result, language):
+    b=result["best"]; base=result["baseline"]; net=round(b["net"]); extra=round(result["extra"])
+    sample=result["data"]["mode"]=="sample"
+    prefix={"en-IN":"Example data: " if sample else "Reported data: ","hi-IN":"उदाहरण के भाव: " if sample else "रिपोर्ट किए गए भाव: ","kn-IN":"ಮಾದರಿ ದರ: " if sample else "ವರದಿಯಾದ ದರ: ","mr-IN":"उदाहरणाचे भाव: " if sample else "नोंदवलेले भाव: "}[language]
+    if intent=="unknown":
+        return {"en-IN":"Please ask about tomatoes, onions or potatoes, a market, quantity or trader offer.","hi-IN":"टमाटर, प्याज, आलू, मंडी, मात्रा या व्यापारी का भाव पूछें।","kn-IN":"ಟೊಮೆಟೊ, ಈರುಳ್ಳಿ, ಆಲೂಗಡ್ಡೆ, ಮಾರುಕಟ್ಟೆ, ಪ್ರಮಾಣ ಅಥವಾ ವ್ಯಾಪಾರಿ ದರ ಕೇಳಿ.","mr-IN":"टोमॅटो, कांदा, बटाटा, बाजार, प्रमाण किंवा व्यापाऱ्याचा भाव विचारा."}[language]
+    if intent=="scheme":
+        return {"en-IN":"Check payment status on the official PM-Kisan portal, pmkisan.gov.in. I cannot access your personal payment status.","hi-IN":"भुगतान की स्थिति आधिकारिक पीएम किसान पोर्टल पर देखें। मैं निजी भुगतान स्थिति नहीं देख सकता।","kn-IN":"ಪಾವತಿ ಸ್ಥಿತಿಗಾಗಿ ಅಧಿಕೃತ ಪಿಎಂ ಕಿಸಾನ್ ಪೋರ್ಟಲ್ ನೋಡಿ. ವೈಯಕ್ತಿಕ ಸ್ಥಿತಿ ಲಭ್ಯವಿಲ್ಲ.","mr-IN":"पेमेंट स्थिती अधिकृत पीएम किसान पोर्टलवर तपासा. वैयक्तिक स्थिती मला उपलब्ध नाही."}[language]
+    if intent in ("wait","trend"):
+        return prefix+{"en-IN":"Past prices do not predict tomorrow. Check fresh quotes, transport and spoilage risk before waiting.","hi-IN":"पुराने भाव कल का भाव तय नहीं करते। रुकने से पहले नया भाव, परिवहन और खराब होने का जोखिम जांचें।","kn-IN":"ಹಿಂದಿನ ದರ ನಾಳಿನ ದರವನ್ನು ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ. ಹೊಸ ದರ ಮತ್ತು ಹಾಳಾಗುವ ಅಪಾಯ ಪರಿಶೀಲಿಸಿ.","mr-IN":"जुने भाव उद्याचा भाव निश्चित करत नाहीत. नवीन भाव, वाहतूक आणि माल खराब होण्याचा धोका तपासा."}[language]
+    names={"hi-IN":{"Kolar":"कोलार","Chikkaballapur":"चिक्कबल्लापुर","Bengaluru":"बेंगलुरु","Local trader":"स्थानीय व्यापारी"},"kn-IN":{"Kolar":"ಕೋಲಾರ","Chikkaballapur":"ಚಿಕ್ಕಬಳ್ಳಾಪುರ","Bengaluru":"ಬೆಂಗಳೂರು","Local trader":"ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿ"},"mr-IN":{"Kolar":"कोलार","Chikkaballapur":"चिक्कबल्लापूर","Bengaluru":"बंगळूर","Local trader":"स्थानिक व्यापारी"}}
+    name=names.get(language,{}).get(b["name"],b["name"])
+    return prefix+{"en-IN":f"{base['name']} is ₹{base['price']:g}/kg. {name} has the highest estimated proceeds, ₹{net}, or ₹{extra} more than your comparison market. Verify actual rates.","hi-IN":f"{name} में परिवहन के बाद लगभग {net} रुपये मिल सकते हैं। अन्य चुनी मंडी से {extra} रुपये अधिक। वास्तविक भाव जांचें।","kn-IN":f"{name} ನಲ್ಲಿ ಸಾಗಣೆ ವೆಚ್ಚದ ನಂತರ ಸುಮಾರು {net} ರೂಪಾಯಿ ಸಿಗಬಹುದು. ಹೋಲಿಸಿದ ಮಾರುಕಟ್ಟೆಗಿಂತ {extra} ರೂಪಾಯಿ ಹೆಚ್ಚು. ನಿಜವಾದ ದರ ಪರಿಶೀಲಿಸಿ.","mr-IN":f"{name} येथे वाहतुकीनंतर अंदाजे {net} रुपये मिळू शकतात. निवडलेल्या बाजारापेक्षा {extra} रुपये जास्त. खरा भाव तपासा."}[language]

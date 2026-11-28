@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Kolar",
+    "lat": 13.136,
+    "lon": 78.13,
+    "aliases": [
+      "Kolar"
+    ]
+  },
+  {
+    "name": "Chikkaballapur",
+    "lat": 13.435,
+    "lon": 77.73,
+    "aliases": [
+      "Chikkaballapur",
+      "Chickkaballapur",
+      "Chikballapur"
+    ]
+  },
+  {
+    "name": "Bengaluru",
+    "lat": 12.972,
+    "lon": 77.594,
+    "aliases": [
+      "Bangalore",
+      "Bengaluru"
+    ]
+  }
+]

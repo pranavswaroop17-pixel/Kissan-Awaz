@@ -1,0 +1,50 @@
+{
+  "crops": {
+    "Tomato": [
+      "tomato",
+      "tomatoes",
+      "tamatar",
+      "टमाटर",
+      "ಟೊಮೆಟೊ",
+      "ಟೊಮಾಟೊ",
+      "टोमॅटो"
+    ],
+    "Onion": [
+      "onion",
+      "onions",
+      "pyaaz",
+      "pyaz",
+      "प्याज",
+      "प्याज़",
+      "ಈರುಳ್ಳಿ",
+      "कांदा"
+    ],
+    "Potato": [
+      "potato",
+      "potatoes",
+      "aloo",
+      "आलू",
+      "ಆಲೂಗಡ್ಡೆ",
+      "बटाटा"
+    ]
+  },
+  "markets": {
+    "Kolar": [
+      "kolar",
+      "कोलार",
+      "ಕೋಲಾರ"
+    ],
+    "Chikkaballapur": [
+      "chikkaballapur",
+      "chikballapur",
+      "चिक्कबल्लापुर",
+      "ಚಿಕ್ಕಬಳ್ಳಾಪುರ"
+    ],
+    "Bengaluru": [
+      "bengaluru",
+      "bangalore",
+      "बेंगलुरु",
+      "ಬೆಂಗಳೂರು"
+    ]
+  }
+}
