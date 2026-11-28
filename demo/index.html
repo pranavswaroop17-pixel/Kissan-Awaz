@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#04060f" name="theme-color"/><title>Kisan Awaaz — Field Notes</title><style>
+:root{
+  color-scheme:dark;
+  --bg:#08110f;
+  --bg-2:#0c1714;
+  --paper:#0f1b18;
+  --surface:#13211d;
+  --surface-2:#172824;
+  --surface-3:rgba(24,40,35,.82);
+  --white:#edf4ef;
+  --ink:#edf4ef;
+  --muted:#a6bbb2;
+  --line:rgba(177,210,193,.13);
+  --green:#8fd18b;
+  --green-strong:#d0ef88;
+  --light:#1a2d27;
+  --lime:#d0ef88;
+  --gold:#f2b96b;
+  --shadow:0 16px 40px rgba(0,0,0,.34);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#091513 34%,#0a1713 100%);
+  color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(208,239,136,.16), transparent 24%),
+    radial-gradient(circle at 82% 15%, rgba(242,185,107,.12), transparent 22%),
+    radial-gradient(circle at 50% 72%, rgba(93,138,107,.18), transparent 28%),
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+  z-index:-3;
+}
+body::after{
+  content:"";
+  position:fixed;inset:-10%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.015) 0 2px, transparent 2px 24px),
+    repeating-linear-gradient(115deg, transparent 0 24px, rgba(255,255,255,.018) 24px 25px, transparent 25px 54px);
+  mix-blend-mode:screen;
+  opacity:.32;
+  filter:blur(.2px);
+  animation:drift 26s linear infinite;
+  z-index:-2;
+}
+@keyframes drift{from{transform:translate3d(-2%,0,0) scale(1.02)}50%{transform:translate3d(1.5%,2%,0) scale(1.04)}to{transform:translate3d(-2%,0,0) scale(1.02)}}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.22;animation:float 16s ease-in-out infinite}
+.orb.a{width:28rem;height:28rem;background:#1f5f45;top:8%;left:-8%}
+.orb.b{width:20rem;height:20rem;background:#7ba05d;top:42%;right:-5%;animation-delay:-6s}
+.orb.c{width:18rem;height:18rem;background:#f2b96b;bottom:8%;left:24%;animation-delay:-10s;opacity:.12}
+.contours{position:absolute;inset:0;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23d0ef88' stroke-opacity='.24' stroke-width='1'%3E%3Cpath d='M-20 150Q160 35 350 135T840 100'/%3E%3Cpath d='M-20 220Q180 110 360 205T840 170'/%3E%3Cpath d='M-20 290Q180 180 380 280T840 240'/%3E%3Cpath d='M-20 360Q190 255 390 350T840 308'/%3E%3Cpath d='M-20 430Q205 320 420 415T840 374'/%3E%3Cpath d='M-20 500Q220 390 430 485T840 444'/%3E%3Cpath d='M-20 570Q235 455 450 550T840 520'/%3E%3C/g%3E%3C/svg%3E");background-size:900px 900px;animation:pan 40s linear infinite}
+.gridfade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 14%),linear-gradient(transparent 96%, rgba(255,255,255,.03));mask-image:linear-gradient(180deg,transparent,black 8%,black 80%,transparent)}
+@keyframes pan{from{transform:translateY(0)}to{transform:translateY(-60px)}}
+@keyframes float{50%{transform:translateY(-20px) translateX(12px)}}
+a{color:var(--green);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select,summary{outline-offset:4px}
+button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--surface)}
+button:hover,a.secondary:hover{border-color:rgba(208,239,136,.44)}
+nav,main,footer{max-width:1440px;margin:auto;padding-left:clamp(22px,5.55vw,80px);padding-right:clamp(22px,5.55vw,80px);position:relative;z-index:2}
+nav{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:24px;padding-bottom:24px;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.brand{font-size:26px;font-weight:800;letter-spacing:-1.5px;white-space:nowrap;color:var(--white)}
+.brand:before{content:'✳';display:inline-block;margin-right:8px;color:var(--green);font-size:30px}
+.links{display:flex;gap:28px;font-size:14px}
+.links a{color:var(--muted)}
+nav>a:last-child{font-weight:650;font-size:14px}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:48px;padding:56px 0 44px;position:relative}
+.eyebrow,small{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(44px,5vw,76px);line-height:1.02;letter-spacing:-.064em;font-weight:800;margin:20px 0;color:var(--white)}
+h1 em{font-style:normal;color:var(--green-strong)}
+h2{font-size:clamp(25px,2.4vw,36px);line-height:1.15;letter-spacing:-.04em;color:var(--white)}
+h3{font-size:24px;letter-spacing:-.03em;color:var(--white)}
+p{color:var(--muted)}
+.hero-copy p{font-size:20px;max-width:560px}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:24px 0 15px}
+.primary{display:inline-flex;align-items:center;gap:24px;background:var(--lime);border:1px solid var(--lime);color:#102019;font-weight:800;border-radius:14px;padding:13px 20px;box-shadow:0 10px 30px rgba(208,239,136,.12)}
+.primary:hover{background:#bddf72}
+.secondary{font-size:15px;font-weight:650;border-bottom:1px solid var(--line);color:var(--white)}
+.field-story{background:linear-gradient(180deg, rgba(20,34,30,.95), rgba(17,28,25,.88));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:26px;padding:22px;color:var(--white);backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.field-story::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 16% 18%, rgba(208,239,136,.1), transparent 25%), radial-gradient(circle at 85% 12%, rgba(242,185,107,.14), transparent 20%);pointer-events:none}
+.field-story svg{display:block;width:100%;height:auto;border-radius:12px}
+.field-meta{display:flex;justify-content:space-between;color:#d7eb8a;font-size:11px;letter-spacing:.12em;font-weight:650;margin-bottom:12px;position:relative;z-index:1}
+.field-story h2{font-size:29px;margin:18px 2px 4px;color:var(--white);position:relative;z-index:1}
+.section{padding:32px 0 42px;scroll-margin-top:12px;position:relative}
+.section::before{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.02);backdrop-filter:blur(3px);pointer-events:none;z-index:-1}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.section-heading p{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1.06fr;gap:22px;align-items:start}
+.glass{background:linear-gradient(180deg, rgba(20,33,29,.94), rgba(16,27,24,.9));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:24px;padding:28px;min-width:0;backdrop-filter:blur(14px)}
+.voice{text-align:center}
+.voice h3{margin:10px 0}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;font-weight:700;color:#f5d8a4;background:rgba(242,185,107,.12);border:1px solid rgba(242,185,107,.16);border-radius:30px;padding:6px 10px}
+.voice>.tag{display:block;background:transparent;color:var(--green);text-align:left;padding:0;letter-spacing:.08em;border:0}
+.voice>label{text-align:left}
+label{display:block;font-size:13px;color:var(--muted);margin:9px 0}
+.voice select{max-width:240px;margin:auto}
+input,select{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:12px;width:100%;min-width:0}
+input::placeholder{color:#7e978d}
+.mic{display:grid;place-items:center;width:94px;height:94px;margin:18px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #e4f7a7, var(--lime));border:0;box-shadow:0 10px 26px rgba(208,239,136,.18)}
+.mic svg{width:36px}
+.listening{animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 14px rgba(208,239,136,.18),0 10px 26px rgba(208,239,136,.18)}}
+.voice>p{font-size:13px;margin:10px 0}.formrow{display:flex;gap:8px;margin:16px 0 10px}.formrow input{flex:1}.formrow button{padding:10px 16px}.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0}.chips button{font-size:12px;padding:7px 10px;background:rgba(255,255,255,.03)}
+.voice #answer{font-size:15px;color:var(--ink);background:var(--light);border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.5}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.controls label{margin-bottom:4px}
+.big{font-size:clamp(42px,4.5vw,62px);letter-spacing:-.055em;line-height:1.13;font-weight:800;color:var(--green-strong)}
+#bestmarket{font-size:20px;font-weight:700;color:var(--white)}
+.market{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0 6px;border-bottom:1px solid var(--line)}
+.market small{letter-spacing:0;font-weight:400;color:var(--muted)}
+.market b{font-size:18px;white-space:nowrap;color:var(--white)}
+.bar{height:4px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;margin:5px 0 2px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6f8f57,var(--green-strong));border-radius:6px}
+.mint{color:var(--green)}
+#gain{padding:10px 12px;background:rgba(208,239,136,.09);border:1px solid rgba(208,239,136,.12);border-radius:10px;font-weight:700;margin:12px 0;color:var(--white)}
+details{margin-top:12px;text-align:left}summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--white)}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}.center{text-align:center}.center h2{margin:8px 0 18px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.features .glass{border-radius:18px}.features h3{font-size:21px;margin:12px 0 8px}.num{font-size:14px;font-weight:700;color:var(--green-strong)}
+.trend{height:128px;display:flex;gap:12px;align-items:end;margin:18px 0 10px}.trend div{background:linear-gradient(180deg,#a8c36f,#6b8958);border-radius:5px 5px 0 0;flex:1;min-height:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}.trendlabels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+#trust h2{margin:10px 0}#trust p{margin:10px 0}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:22px;padding-bottom:30px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green-strong)}
+@media(max-width:760px){nav{padding-top:14px;padding-bottom:14px}.links{display:none}.brand{font-size:23px}.hero{grid-template-columns:1fr;gap:24px;padding:30px 0 18px}.hero h1{font-size:clamp(42px,10vw,60px);margin:12px 0}.hero-copy p{font-size:17px}.hero-copy .actions{margin:18px 0 12px}.field-story{order:2;padding:14px;border-radius:18px}.field-story svg{max-height:155px;object-fit:cover}.field-story h2{font-size:22px}.section-heading{display:block}.section-heading p{margin-top:6px}.grid,.features{grid-template-columns:1fr}.glass{padding:20px}.section{padding:20px 0 28px}.formrow input{font-size:14px}.market b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body><div class="ambient" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="contours"></div><div class="gridfade"></div></div><nav><a class="brand" href="#top">kisan awaaz.</a><div class="links"><a href="#assistant">Assistant</a><a href="#how">How it works</a><a href="#trust">Data &amp; trust</a></div><a href="#assistant">Try the demo ↗</a></nav><main id="top"><section class="hero"><div class="hero-copy"><span class="eyebrow">BUILT FOR INDIAN FARMERS</span><h1>Know your crop.<br/>Know your <em>worth.</em></h1><p>Find the best mandi for your harvest, simply by speaking in your own language.</p><div class="actions"><a class="primary" href="#assistant">Start speaking <span>↗</span></a><a class="secondary" href="#how">See how it works</a></div><small>English · हिंदी · ಕನ್ನಡ · मराठी</small></div><aside class="field-story"><div class="field-meta"><span>FIELD NOTE / 01</span><span>KARNATAKA, INDIA</span></div><svg aria-label="Stylized illustration of terraced farmland at sunrise" role="img" viewbox="0 0 580 260"><rect fill="#214a39" height="260" width="580"></rect><circle cx="442" cy="64" fill="#d7eb8a" r="43"></circle><path d="M0 130Q110 65 220 129T435 104T580 88V260H0Z" fill="#41634a"></path><path d="M0 164Q110 99 230 159T450 131T580 120V260H0Z" fill="#76905a"></path><path d="M0 200Q110 130 250 188T455 164T580 153V260H0Z" fill="#b0c178"></path><g fill="none" stroke="#e5eaae" stroke-width="1.6"><path d="M-20 205Q125 130 255 190T455 162T610 146"></path><path d="M-20 215Q125 141 255 202T455 172T610 156"></path><path d="M-20 225Q125 152 255 214T455 182T610 166"></path><path d="M-20 235Q125 163 255 226T455 192T610 176"></path><path d="M-20 245Q125 174 255 238T455 202T610 186"></path><path d="M-20 255Q125 185 255 250T455 212T610 196"></path><path d="M-20 265Q125 196 255 262T455 222T610 206"></path><path d="M-20 275Q125 207 255 274T455 232T610 216"></path></g><path d="M52 260v-112m0 17q-27-25-36-13 8 20 36 25m0 10q27-32 42-19-12 21-42 30m0-43q20-29 30-16-8 17-30 28" fill="none" stroke="#e0e9ad" stroke-width="2.5"></path><path d="M514 149v-23h25v23M510 128l16-13 17 13" fill="none" stroke="#f2e2a4" stroke-width="2"></path></svg><h2>A better price starts<br/>with a conversation.</h2></aside></section>
+<section class="section" id="assistant"><div class="section-heading"><h2>Your selling decision</h2><p>No account or API key needed to try the demo.</p></div><div class="grid"><article class="glass voice"><span class="tag">01 / Ask your question</span><h3>What are you selling?</h3><label for="lang">Speech language</label><select id="lang"><option value="en-IN">English</option><option value="hi-IN">हिंदी</option><option value="kn-IN">ಕನ್ನಡ</option><option value="mr-IN">मराठी</option></select><button aria-label="Start voice recognition" class="mic" id="mic"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="13" rx="3" width="6" x="9" y="2"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><strong id="status" role="status">Tap to speak</strong><p style="font-size:13px">Microphone permission and compatible browser required. Speech may be processed by your browser's speech service.</p><form class="formrow" id="ask"><input aria-label="Type or dictate a question" id="query" placeholder="500 kg tomatoes in Kolar" required=""/><button class="primary" type="submit">Ask</button></form><div class="chips"><button data-q="500 kg tomatoes in Kolar">Try tomato example</button><button data-q="Trader offers 20 rupees per kg">Compare trader</button><button data-q="Should I wait until tomorrow?">Sell or wait?</button><button id="reset">Reset</button></div><p aria-live="polite" id="answer">Ask your first question. The demo supports tomatoes, onions and potatoes near Kolar.</p><button id="listen">Listen to answer</button></article><article class="glass"><small>02 / Your market comparison</small><div class="controls"><div><label for="crop">Crop</label><select id="crop"><option>Tomato</option><option>Onion</option><option>Potato</option></select></div><div><label for="qty">Quantity (kg)</label><input id="qty" max="1000000" min="1" type="number" value="500"/></div></div><span class="tag">Sample scenario • not live rates</span><p>Best estimated proceeds after transport</p><div class="big" id="best">—</div><h3 id="bestmarket">—</h3><div id="markets"></div><p class="mint" id="gain"></p><details><summary>Adjust transport costs / trader offer</summary><div class="controls"><div><label for="c0">Kolar cost (₹)</label><input id="c0" min="0" type="number" value="500"/></div><div><label for="c1">Chikkaballapur cost (₹)</label><input id="c1" min="0" type="number" value="900"/></div><div><label for="c2">Bengaluru cost (₹)</label><input id="c2" min="0" type="number" value="1200"/></div><div><label for="offer">Trader offer (₹/kg, optional)</label><input id="offer" min="0" placeholder="20" step="0.1" type="number"/></div></div></details><p class="notice">Estimates exclude commission, crop quality, spoilage and other costs. Verify actual rates before selling.</p></article></div></section>
+<section class="section" id="how"><div class="center"><small>03 / Designed for the field</small><h2>From field to market.</h2></div><div class="features"><article class="glass"><span class="num">01</span><h3>Speak naturally</h3><p>Use familiar crop names, quantities and market names. No complicated forms required for supported questions.</p></article><article class="glass"><span class="num">02</span><h3>Compare the real return</h3><p>Account for transport, not just the headline mandi rate. Compare a local trader too.</p></article><article class="glass"><span class="num">03</span><h3>Decide with context</h3><p>Hear a short answer, inspect price history and ask follow-up questions without repeating your crop.</p></article></div></section>
+<section class="section grid" id="trust"><article class="glass"><small>04 / Price intelligence</small><h2>See the trend, not a prediction.</h2><p id="trendtitle">Illustrative seven-day Kolar tomato rates</p><div aria-label="Illustrative daily prices" class="trend" id="trend"></div><div class="trendlabels"><span>Day 1</span><span>Day 7</span></div><p id="trendtext"></p></article><article class="glass"><small>05 / Transparent by design</small><h2>Trust starts with the source.</h2><p>This prototype uses an explicitly synthetic dataset so it runs without credentials. It is not connected to today's mandi prices.</p><p>Production data source planned: <a href="https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi" rel="noopener" target="_blank">AGMARKNET / data.gov.in</a>. Government scheme information: <a href="https://pmkisan.gov.in/" rel="noopener" target="_blank">PM-Kisan official portal</a>.</p><p>Speech recognition depends on browser support and network access. No raw audio is stored by this application. No guaranteed price forecasts.</p></article></section><section class="section center"><div class="glass"><small>Built for livelihoods</small><h2>Let every farmer have a voice.</h2><p>A key-free hackathon prototype for accessible selling decisions.</p><div class="actions"><a class="primary" href="#assistant">Try Kisan Awaaz →</a></div></div></section></main><footer>kisan awaaz.  /  Livelihoods &amp; small business  /  Your harvest. Your voice. Your decision.</footer>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n), names=['Kolar','Chikkaballapur','Bengaluru'], rates={Tomato:[24,27,26],Onion:[30,32,34],Potato:[19,21,20]}, history={Tomato:[20,21,20,23,22,25,24],Onion:[34,33,33,31,30,29,30],Potato:[18,18,19,20,19,19,19]};let selectedMarket=0;
+function model(){const crop=$('crop').value,q=Number($('qty').value);if(!Number.isFinite(q)||q<=0||q>1000000)return null;const costs=names.map((_,i)=>Number($('c'+i).value));if(costs.some(c=>!Number.isFinite(c)||c<0))return null;let rows=names.map((name,i)=>({name,price:rates[crop][i],cost:costs[i],net:q*rates[crop][i]-costs[i]}));const offer=$('offer').value;if(offer!==''&&Number(offer)>=0)rows.push({name:'Local trader',price:Number(offer),cost:0,net:q*Number(offer)});return {crop,q,rows,best:rows.reduce((a,b)=>a.net>=b.net?a:b),base:rows[selectedMarket]}}
+function render(){let m=model();if(!m){$('best').textContent='Check inputs';$('bestmarket').textContent='Enter valid quantity and costs';$('markets').replaceChildren();$('gain').textContent='';return} $('best').textContent=fmt(m.best.net);$('bestmarket').textContent=m.best.name+' · '+m.q+' kg '+m.crop.toLowerCase();$('markets').innerHTML=m.rows.map(r=>'<div class="market"><div>'+r.name+'<br><small>'+fmt(r.price)+'/kg · '+fmt(r.cost)+' transport</small></div><b>'+fmt(r.net)+'</b></div><div class="bar"><i style="width:'+Math.max(0,r.net)/Math.max(1,...m.rows.map(x=>x.net))*100+'%"></i></div>').join('');$('gain').textContent=fmt(m.best.net-m.base.net)+' more than '+m.base.name;const h=history[m.crop];$('trendtitle').textContent='Illustrative seven-day Kolar '+m.crop.toLowerCase()+' rates';$('trend').innerHTML=h.map((n,i)=>'<div title="Day '+(i+1)+': ₹'+n+'/kg" style="height:'+n/Math.max(...h)*100+'%"></div>').join('');$('trendtext').textContent='Day 1: '+fmt(h[0])+'/kg · Day 7: '+fmt(h[6])+'/kg. '+(h[6]>h[0]?'Up':h[6]<h[0]?'Down':'Unchanged')+' across this sample week.';return m}
+const aliases={Tomato:/tomato|tamatar|टमाटर|ಟೊಮೆಟೊ|टोमॅटो/i,Onion:/onion|pyaz|pyaaz|प्याज|ಈರುಳ್ಳಿ|कांदा/i,Potato:/potato|aloo|आलू|ಆಲೂಗಡ್ಡೆ|बटाटा/i};function normalize(s){return s.replace(/[०-९೦-೯]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=3302?3302:2406)))}
+function speak(s){if(!('speechSynthesis'in window)){ $('status').textContent='Speech playback unavailable';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=$('lang').value;const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()===u.lang.toLowerCase());if(v)u.voice=v;u.onerror=()=>{$('status').textContent='Speech playback unavailable; read the answer.'};speechSynthesis.speak(u)}
+function reply(s,auto=true){$('answer').textContent=s;if(auto)speak(s)}
+function ask(raw,auto=true){let s=normalize(raw.toLowerCase());$('query').value=raw;const l=$('lang').value;const msg=(en,hi,kn,mr)=>({ 'hi-IN':hi,'kn-IN':kn,'mr-IN':mr}[l]||en);let known=false;for(const [crop,re] of Object.entries(aliases))if(re.test(s)){$('crop').value=crop;known=true;break}const q=s.match(/(\d+(?:\.\d+)?)\s*(kg|kilo|kilogram|किलो|ಕೆಜಿ|ಕಿಲೋ|क्विंटल|quintal|ಕ್ವಿಂಟಲ್)/i);if(q){$('qty').value=Number(q[1])*(/quintal|क्विंटल|ಕ್ವಿಂಟಲ್/i.test(q[2])?100:1);known=true}if(/chikkaballapur|चिक्कबल्लापुर|ಚಿಕ್ಕಬಳ್ಳಾಪುರ/.test(s)){selectedMarket=1;known=true}else if(/bengaluru|bangalore|बेंगलुरु|ಬೆಂಗಳೂರು/.test(s)){selectedMarket=2;known=true}else if(/kolar|कोलार|ಕೋಲಾರ/.test(s)){selectedMarket=0;known=true}let o=s.match(/(?:trader|offer|व्यापारी|दलाल|ವ್ಯಾಪಾರಿ|व्यापाऱ्याने).*?(\d+(?:\.\d+)?)/i);if(o){$('offer').value=Number(o[1]);known=true}let m=render();if(!m){reply('Please enter a positive quantity and valid costs.',auto);return}if(/pm.?kisan|scheme|योजना|ಯೋಜನೆ/.test(s)){reply(msg('Check the PM-Kisan official portal for current eligibility and payment status. I cannot verify your payment.','भुगतान की जानकारी के लिए पीएम किसान की आधिकारिक वेबसाइट देखें।','ಪಾವತಿ ಮಾಹಿತಿಗಾಗಿ ಅಧಿಕೃತ ಪಿಎಂ ಕಿಸಾನ್ ತಾಣ ನೋಡಿ.','पेमेंटसाठी अधिकृत पीएम किसान संकेतस्थळ पहा.'),auto);return}if(/tomorrow|wait|कल|रुक|ನಾಳೆ|ಉದ्या/.test(s)){reply(msg('Future prices are uncertain. Check actual prices and spoilage risk before waiting. The chart shows sample history only.','कल का भाव निश्चित नहीं है। असली भाव और फसल खराब होने का जोखिम जांचें।','ನಾಳೆಯ ಬೆಲೆ ಖಚಿತವಲ್ಲ. ನಿಜವಾದ ಬೆಲೆ ಮತ್ತು ಬೆಳೆ ಹಾಳಾಗುವ ಅಪಾಯ ಪರಿಶೀಲಿಸಿ.','उद्याचा भाव निश्चित नाही. खरा भाव आणि माल खराब होण्याचा धोका तपासा.'),auto);return}if(!known&&!/compare|best|sell|price|rate|भाव|बेच|ಬೆಲೆ|ಮಾರು|विक/.test(s)){reply(msg('Try a crop, quantity or a trader offer. This prototype supports three crops and three Karnataka markets.','फसल, मात्रा या व्यापारी का भाव बताएं।','ಬೆಳೆ, ಪ್ರಮಾಣ ಅಥವಾ ವ್ಯಾಪಾರಿ ಬೆಲೆ ಹೇಳಿ.','पीक, प्रमाण किंवा व्यापाऱ्याचा भाव सांगा.'),auto);return}const b=m.best,base=m.base,g=fmt(b.net-base.net);const marketNames={'hi-IN':['कोलार','चिक्कबल्लापुर','बेंगलुरु','स्थानीय व्यापारी'],'kn-IN':['ಕೋಲಾರ','ಚಿಕ್ಕಬಳ್ಳಾಪುರ','ಬೆಂಗಳೂರು','ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿ'],'mr-IN':['कोलार','चिक्कबल्लापूर','बेंगळुरू','स्थानिक व्यापारी']};const loc=n=>(marketNames[l]||[...names,'Local trader'])[[...names,'Local trader'].indexOf(n)];reply(msg('In this sample, '+base.name+' is '+fmt(base.price)+' per kg. '+b.name+' gives the best estimated return of '+fmt(b.net)+', '+g+' more than '+base.name+'. Verify actual rates before selling.', 'इस उदाहरण में '+loc(base.name)+' का भाव '+base.price+' रुपये प्रति किलो है। '+loc(b.name)+' में खर्च के बाद '+b.net+' रुपये मिल सकते हैं। असली भाव जांचें।','ಈ ಉದಾಹರಣೆಯಲ್ಲಿ '+loc(base.name)+' ಬೆಲೆ ಕಿಲೋಗೆ '+base.price+' ರೂಪಾಯಿ. '+loc(b.name)+' ನಲ್ಲಿ ವೆಚ್ಚದ ನಂತರ '+b.net+' ರೂಪಾಯಿ ಸಿಗಬಹುದು. ನಿಜವಾದ ಬೆಲೆ ಪರಿಶೀಲಿಸಿ.','या उदाहरणात '+loc(base.name)+' भाव '+base.price+' रुपये प्रति किलो आहे. '+loc(b.name)+' येथे खर्चानंतर '+b.net+' रुपये मिळू शकतात. खरा भाव तपासा.'),auto)}
+$('ask').onsubmit=e=>{e.preventDefault();ask($('query').value)};document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));$('listen').onclick=()=>speak($('answer').textContent);$('reset').onclick=()=>{$('crop').value='Tomato';$('qty').value=500;[500,900,1200].forEach((v,i)=>$('c'+i).value=v);$('offer').value='';$('query').value='';selectedMarket=0;$('answer').textContent='Ask your first question.';render()};['crop','qty','c0','c1','c2','offer'].forEach(id=>$(id).addEventListener('input',render));let rec;$('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$('status').textContent='Voice unavailable. Use Chrome or dictate into the text field.';return}if(rec){rec.stop();return}rec=new R();rec.lang=$('lang').value;rec.interimResults=false;rec.onstart=()=>{$('mic').classList.add('listening');$('status').textContent='Listening… tap to stop'};rec.onresult=e=>ask(e.results[0][0].transcript);rec.onerror=e=>{$('status').textContent='Voice error: '+e.error+'. Try typing or browser dictation.'};rec.onend=()=>{rec=null;$('mic').classList.remove('listening');if($('status').textContent.startsWith('Listening'))$('status').textContent='Tap to speak'};try{rec.start()}catch(e){rec=null;$('status').textContent='Could not start microphone'}};render();
+</script></body></html>
