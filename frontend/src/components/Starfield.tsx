@@ -1,0 +1,1 @@
+export default function Starfield(){return <div className="starfield" aria-hidden="true">{Array.from({length:100},(_,i)=><i key={i} style={{left:((i*127.1)%100)+'%',top:((i*311.7)%100)+'%',opacity:.15+(i%7)/10,width:i%13===0?2:1,height:i%13===0?2:1}}/>)}</div>}

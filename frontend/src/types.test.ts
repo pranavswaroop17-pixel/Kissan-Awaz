@@ -1,0 +1,1 @@
+import{describe,it,expect}from'vitest';import{initialContext,inr}from'./types';describe('default scenario',()=>{it('has three transport costs',()=>expect(Object.keys(initialContext.costs)).toHaveLength(3));it('formats INR',()=>expect(inr(12600)).toContain('12,600'))});

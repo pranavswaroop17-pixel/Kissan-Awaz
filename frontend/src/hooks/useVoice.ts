@@ -1,0 +1,10 @@
+import{useState,useRef,useEffect}from'react';import type{Language}from'../types';
+interface Recognition{lang:string;interimResults:boolean;onstart:(()=>void)|null;onend:(()=>void)|null;onerror:((e:{error:string})=>void)|null;onresult:((e:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;start():void;stop():void;abort():void}
+type Browser=Window&{SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};
+export function useVoice(language:Language,onText:(s:string)=>void){
+ const [listening,setListening]=useState(false),[status,setStatus]=useState('Tap to speak');const ref=useRef<Recognition|null>(null);const callback=useRef(onText);callback.current=onText;
+ useEffect(()=>()=>{ref.current?.abort();window.speechSynthesis?.cancel()},[]);
+ function toggle(){if(ref.current){ref.current.stop();return}const w=window as Browser,R=w.SpeechRecognition||w.webkitSpeechRecognition;if(!R){setStatus('Microphone recognition unavailable. Try Chrome or type below.');return}const r=new R();ref.current=r;r.lang=language;r.interimResults=false;r.onstart=()=>{setListening(true);setStatus('Listening…')};r.onresult=e=>{callback.current(e.results[0][0].transcript);setStatus('Voice received')};r.onerror=e=>setStatus('Voice error: '+e.error+' — try typing.');r.onend=()=>{ref.current=null;setListening(false);setStatus(s=>s==='Listening…'?'Tap to speak':s)};try{r.start()}catch{ref.current=null;setStatus('Could not start microphone.')} }
+ function speak(text:string){if(!window.speechSynthesis){setStatus('Speech playback unavailable');return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=language;const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()===language.toLowerCase());if(voice)u.voice=voice;u.onerror=()=>setStatus('Speech playback unavailable; read the answer.');window.speechSynthesis.speak(u)}
+ return{listening,status,toggle,speak};
+}

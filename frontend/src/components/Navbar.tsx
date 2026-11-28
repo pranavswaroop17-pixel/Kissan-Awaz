@@ -1,0 +1,1 @@
+export default function Navbar(){return <nav><a className="brand" href="#top"><span>◈</span> KISAN AWAAZ</a><div className="navlinks"><a href="#assistant">Assistant</a><a href="#how">How it works</a><a href="#trust">Data & trust</a></div><a href="#assistant">Try demo ↗</a></nav>}
