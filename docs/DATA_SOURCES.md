@@ -1,0 +1,3 @@
+# Data provenance
+
+Sample fixtures in backend/data/sample_prices.json are synthetic. They have no report date and must never be described as live prices. Optional official source: https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi . Modal prices are converted from INR/quintal to INR/kg. The adapter requires the same reported date, variety and grade across all three markets, otherwise uses sample mode. The official adapter requires credentialed verification. Cached reports retain their original date. No verified trend is fabricated from a single snapshot. The illustrated globe is not an authoritative boundary map.

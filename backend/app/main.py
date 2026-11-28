@@ -7,3 +7,9 @@ app.include_router(markets.router)
 app.include_router(assistant.router)
 @app.get("/api/health")
 def health(): return {"status":"ok"}
+
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+bundle = Path(__file__).resolve().parents[1] / "dist"
+if bundle.is_dir():
+    app.mount("/", StaticFiles(directory=bundle, html=True), name="frontend")

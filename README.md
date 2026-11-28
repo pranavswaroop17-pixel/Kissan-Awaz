@@ -1,55 +1,31 @@
 # Kisan Awaaz
-
 **Your harvest. Your voice. Your decision.**
 
-Voice-first market decision support for small Indian farmers. Scaler × Wispr Flow hackathon, Round 2 — Livelihoods and small business.
+A voice-first market decision assistant for small Indian farmers. Round 2, Scaler × Wispr Flow, Livelihoods and small business.
 
-## Project status
+## Local preview (no deployment)
+Docker: `docker compose up --build`, then open http://localhost:8000. No credentials are required.
 
-Work-in-progress prototype for review. No deployment is configured by this commit. The current UI is a canvas/SVG interpretation of the cinematic India-focused design, not the final photorealistic mockup.
+For development, use two terminals:
+1. `cd backend`, create/activate a Python 3.12 virtual environment, run `pip install -r requirements.txt`, then `uvicorn app.main:app --reload`.
+2. `cd frontend`, run `npm install`, then `npm run dev`. Open http://localhost:5173. Vite proxies /api to the backend.
 
-## Run locally — no API keys or build step
+The earlier static prototype is retained in app/preview.html. Do not confuse it with the React frontend. No public deployment has been configured. The frontend entry point is nested in frontend/; no root index.html.
 
-Requirements: Python 3 and a modern browser (Chrome recommended for the voice demonstration).
+## Tests
+From backend with dependencies installed: `python -m pytest -q`.
+From frontend: `npm test` and `npm run build`.
+The test files are included; execution and browser verification are pending.
 
-```sh
-python -m http.server 8000 --bind 127.0.0.1 --directory app
-```
+## Features
+- Browser microphone recognition and spoken responses in four selectable languages, subject to browser support.
+- Rule-based crop, market, quantity and trader offer extraction with explicit session context.
+- Transport-adjusted estimated selling proceeds and local trader comparisons.
+- Synthetic no-key dataset; optional official AGMARKNET access and SQLite cache.
+- Three.js stylized globe, market markers, original vector farmer and field scene, responsive React UI.
 
-Open **http://localhost:8000/preview.html**. On Windows, use `py` instead of `python` if needed.
+## Data
+Sample prices are synthetic, not current rates. Optional DATA_GOV_IN_API_KEY is server-only. Official integration requires verification with valid credentials; only comparable date/grade/variety records are used. No live-price claim without a valid result. No guaranteed forecast or personal scheme status. No raw audio/transcript storage by this application.
 
-Alternatively, using Docker:
-
-```sh
-docker build -t kisan-awaaz .
-docker run --rm -p 127.0.0.1:8000:8000 kisan-awaaz
-```
-
-Then open the same local preview address. No secrets, environment variables or paid services are required to start.
-
-## Source layout
-
-- `app/preview.html` — semantic page and interactive assistant markup.
-- `app/styles.css` — responsive dark glass UI and agricultural styling.
-- `app/data.js` — explicitly synthetic market prices and price history.
-- `app/assistant.js` — language-specific keyword parsing, session context, market comparison, input validation and browser speech APIs.
-- `app/globe.js` — India-focused animated canvas globe.
-- `Dockerfile` — optional local container preview.
-- `docs/testing.md` — manual verification and demo scenarios.
-
-## What the prototype does
-
-Compare tomato, onion and potato scenarios in Kolar, Chikkaballapur and Bengaluru. Calculate estimated proceeds after transport, compare a local trader's offer, display sample price trends, and accept supported voice or text queries. The browser provides speech recognition and synthesis; English, Hindi, Kannada and Marathi are offered, but language availability varies. Text input is the fallback. The intent parser is rule-based, not a generative AI model.
-
-## Data and limitations
-
-All rates and trends are synthetic demonstration fixtures, not live mandi data. Future integration: [AGMARKNET open data](https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi). Estimates omit commissions, spoilage and quality adjustments. No guaranteed predictions or personal PM-Kisan status checks. Speech may be processed by the browser's speech service; this application does not store raw audio.
-
-## Deployment
-
-Not yet approved. Review the local UI and test the microphone before choosing Vercel or another host. No root index.html, GitHub Pages configuration, Vercel deployment or automated deployment workflow is included.
-
-## Original repository description
-
-# Kissan-Awaz
-Kisan Awaaz is a multilingual, voice-first market intelligence assistant for Indian farmers that compares mandi prices, analyses market trends and calculates transport-adjusted selling returns to support informed selling decisions.
+## Documentation
+See docs/ARCHITECTURE.md, API.md, DATA_SOURCES.md, DEMO_GUIDE.md, DEPLOYMENT.md and testing.md.
